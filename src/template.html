@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TECHFEST 2027 — Enter the Core</title>
+<style>
+:root{--a:#4df3ff;--bg:#04050d;--t:#eef2ff;--m:#a4adcb}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--t);font:16px/1.6 ui-sans-serif,system-ui,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;background:linear-gradient(#04050dcc,transparent)}
+nav b{letter-spacing:.3em;font-size:14px}nav div{display:flex;gap:24px}
+nav a{color:var(--m);text-decoration:none;font-size:13px;text-transform:uppercase;letter-spacing:.12em}nav a:hover,nav a.on{color:var(--a)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 0;transform:scaleX(0);background:var(--a);z-index:6}
+main{position:relative;z-index:1;pointer-events:none}
+section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:90px 6vw;perspective:1200px}
+.box{max-width:470px;pointer-events:auto;opacity:0;transform:translate3d(0,60px,-200px) rotateX(14deg);transition:.9s cubic-bezier(.2,.8,.2,1)}
+section.in .box{opacity:1;transform:none}
+.right{align-items:flex-end}.center{align-items:center;text-align:center}
+.k{color:var(--a);font:12px ui-monospace,Menlo,monospace;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+h1{font-size:clamp(40px,8vw,104px);line-height:1;letter-spacing:.04em;text-shadow:0 0 40px #000}
+h2{font-size:clamp(30px,4.2vw,56px);line-height:1.08;margin-bottom:16px;text-shadow:0 0 30px #000}
+p{color:var(--m);text-shadow:0 0 12px #000}
+#home{justify-content:flex-end;padding-bottom:7vh}#home .box{max-width:900px}#home h1{font-size:clamp(32px,min(6vw,9vh),84px)}#home .k{margin-bottom:6px}
+.count{display:flex;gap:12px;justify-content:center;margin:18px 0}
+.count div,.stats div,.card{background:#0b0f22b8;border:1px solid #ffffff1f;border-radius:14px;backdrop-filter:blur(10px)}
+.count div{padding:8px 16px;min-width:76px}.count b{display:block;font-size:24px;font-variant-numeric:tabular-nums}.count span{font-size:10px;color:var(--m);letter-spacing:.2em}
+button,.btn{font:600 14px inherit;font-family:inherit;cursor:pointer;border-radius:40px;padding:12px 24px;border:1px solid var(--a);background:transparent;color:var(--t);text-decoration:none;display:inline-block;transition:.25s}
+.btn.f,button.f,button[aria-pressed=true]{background:var(--a);color:#04050d}
+button:hover,.btn:hover{transform:translateY(-2px);box-shadow:0 0 24px -4px var(--a)}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.center .row{justify-content:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}.stats div{padding:16px}.stats b{font-size:30px;color:var(--a);display:block}.stats span{font-size:12px;color:var(--m)}
+.card{padding:22px;margin-top:18px;transform-style:preserve-3d;transition:transform .15s}
+.card h3{font-size:22px}.meta{display:flex;justify-content:space-between;margin-top:12px;font:13px ui-monospace,monospace;color:var(--a)}
+#events button{padding:7px 14px;font-size:12px}
+ol{list-style:none;margin-top:16px}li{display:flex;gap:18px;padding:12px 0;border-bottom:1px solid #ffffff1a;animation:s .5s both}li time{font-family:ui-monospace,monospace;color:var(--a);min-width:52px}
+@keyframes s{from{opacity:0;transform:translateX(-30px) rotateY(25deg)}}
+form{display:grid;gap:10px;margin-top:16px;text-align:left}
+input,select{font:inherit;padding:12px 16px;border-radius:12px;border:1px solid #ffffff30;background:#0b0f22e0;color:var(--t);width:100%}
+#msg{color:var(--a);min-height:26px;text-align:center}
+small{color:#7e87a8;display:block;margin-top:14px}
+#register .box{width:100%;max-width:520px}
+@media(max-width:760px){nav div a{display:none}nav div a:last-child{display:block}section{justify-content:flex-end;padding:80px 20px 40px;align-items:stretch}.box{max-width:none}section:not(.center) .box{background:linear-gradient(#04050d66,#04050dee);padding:18px;border-radius:18px}.count div{min-width:0;flex:1;padding:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.box,li{transition:none;animation:none}}
+html.capture{scroll-behavior:auto!important}.capture{scroll-behavior:auto}
+</style>
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="bar"></div>
+<nav><b>TECHFEST</b><div><a href="#about">About</a><a href="#events">Events</a><a href="#schedule">Schedule</a><a href="#arena">Arena</a><a href="#register">Register</a></div></nav>
+<main>
+<section id="home" class="center"><div class="box">
+<p class="k">12 – 13 February 2027</p><h1 class="sr">Enter the Core</h1>
+<p>Two days of code, robots and ideas. Move your cursor through the particles, click to send a shockwave.</p>
+<div class="count" id="count"></div>
+<div class="row"><a class="btn f" href="#register">Register now</a><a class="btn" href="#events">Explore events</a></div>
+</div></section>
+
+<section id="about"><div class="box"><p class="k">01 / The festival</p><h2>Where ideas reach critical mass</h2>
+<p>Techfest brings builders, designers and dreamers into one reactor. Compete, learn from workshops, and ship something before you leave. Drag anywhere to spin the core.</p>
+<div class="stats"><div><b data-n="6">0</b><span>flagship events</span></div><div><b data-n="2">0</b><span>days</span></div><div><b data-n="24">0</b><span>hour hackathon</span></div></div></div></section>
+
+<section id="events" class="right"><div class="box"><p class="k">02 / Events</p><h2>Pick your orbit</h2>
+<p>Click a floating crystal, or choose below.</p><div class="row" id="tabs"></div>
+<div class="card" id="card" aria-live="polite"></div></div></section>
+
+<section id="schedule"><div class="box"><p class="k">03 / Schedule</p><h2>Two days, no idle time</h2>
+<div class="row"><button data-day="0" aria-pressed="true">Day 1 · 12 Feb</button><button data-day="1" aria-pressed="false">Day 2 · 13 Feb</button></div><ol id="list"></ol></div></section>
+
+<section id="arena" class="right"><div class="box"><p class="k">04 / The arena</p><h2>Reshape the machine</h2>
+<p>This object is yours. Switch its form, drag to rotate it, click to blast it apart.</p>
+<div class="row" id="forms"><button data-f="knot" aria-pressed="true">Knot</button><button data-f="cube" aria-pressed="false">Cube</button><button data-f="galaxy" aria-pressed="false">Galaxy</button><button id="boom">Shockwave</button></div></div></section>
+
+<section id="register" class="center"><div class="box"><p class="k">05 / Register</p><h2>Step through the portal</h2>
+<form id="form"><input name="name" placeholder="Full name" aria-label="Full name" required maxlength="60" autocomplete="name"><input name="email" type="email" placeholder="Email" aria-label="Email" required autocomplete="email"><select name="event" id="sel" aria-label="Event" required></select><button class="f">Launch registration</button></form>
+<p id="msg" role="status"></p><small>Concept site: events, dates and prizes are sample content. The form is a demo and sends or stores nothing.</small></div></section>
+</main>
+<script>/*BUNDLE*/</script>
+</body>
+</html>
